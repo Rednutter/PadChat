@@ -1,5 +1,7 @@
 # PadChat speech lab
 
+**Start with the [real WoW arena comparison](ARENA.md).** Run `python arena.py` for an immediate offline comparison of four configurations on 23 player calls and eight game-only clips. The older synthetic, audiobook and command experiments are separate.
+
 This research branch keeps the benchmark separate from the addon. [View the results table](summary.csv) or run the four replay commands below to build PadChat-results.html. Open it directly in a browser. The report is self-contained. Its filters show each reference, transcript and proposed edit. No game, login or microphone is required. The lab is separate from PadChat and makes no changes to the game or companion.
 
 ## Reproduce the analysis

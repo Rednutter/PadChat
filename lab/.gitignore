@@ -9,3 +9,5 @@
 /__pycache__/
 /PadChat-results.html
 /.env
+!arena.csv
+!arena-timing.csv

@@ -13,6 +13,11 @@ def digest(p):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
+if sys.argv[1:] == ["--arena"]:
+    assets = [a for a in assets if a["file"].startswith("whisper-distil-small-en/")]
+    assets.extend(json.loads((root / "arena-assets.json").read_text()))
+elif sys.argv[1:]:
+    raise SystemExit("Usage: python fetch.py [--arena]")
 for a in assets:
     p = Path(a["file"])
     if not p.exists():

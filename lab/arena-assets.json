@@ -1,0 +1,42 @@
+[
+  {
+    "file": "Arena1_512kb.mp4",
+    "url": "https://archive.org/download/WoW_Arena1/Arena1_512kb.mp4",
+    "sha256": "9e0ea8592d14cb4a94777236fda5d911895b4c95a222a7c34e34d8e89c633bf2"
+  },
+  {
+    "file": "Arena2_512kb.mp4",
+    "url": "https://archive.org/download/WoW_Arena2/Arena2_512kb.mp4",
+    "sha256": "e592b4b6ad66f0b37396001c245afacefc6f0f104a99a4dea245b8292f4c3cb5"
+  },
+  {
+    "file": "Arena3_512kb.mp4",
+    "url": "https://archive.org/download/WoW_Arena3/Arena3_512kb.mp4",
+    "sha256": "b0f001734c1a533b90f9c9959fb6770d7e3c8070eb10139eb3f5f4fb5f0c426b"
+  },
+  {
+    "file": "Arena4_512kb.mp4",
+    "url": "https://archive.org/download/WoW_Arena4/Arena4_512kb.mp4",
+    "sha256": "228fa51d12f20e9c5f1b3c00295d4f4f9a6feb4b5122a3a0a701e381b413b48e"
+  },
+  {
+    "file": "small-en/config.json",
+    "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/config.json",
+    "sha256": "666a9605530ac1f61fa8177f3702b4dacec9966749e42610839fcc32661d5fae"
+  },
+  {
+    "file": "small-en/model.bin",
+    "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/model.bin",
+    "sha256": "62b2a45b05ee59acb4a5341b33ee35e041395d378d418a18acfe4c9e768ee37a"
+  },
+  {
+    "file": "small-en/tokenizer.json",
+    "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/tokenizer.json",
+    "sha256": "929c5252409436dce1b38a75d1abbcb5e132d170d8e324e4e04ed915fa2d22df"
+  },
+  {
+    "file": "small-en/vocabulary.txt",
+    "url": "https://huggingface.co/Systran/faster-whisper-small.en/resolve/d1d751a5f8271d482d14ca55d9e2deeebbae577f/vocabulary.txt",
+    "sha256": "ff77588746d3a2595d32ab5b69ffd7b95ce2441ac57533cb66fc3eb575a115cf"
+  }
+]
