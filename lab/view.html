@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PadChat | Speech benchmark</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:34px 4%;background:#f7f6f0;color:#18313c;font:16px/1.5 system-ui,sans-serif}
+header{border-top:5px solid #00746a;padding-top:18px}small,th{font-weight:650;font-size:12px;letter-spacing:.07em;text-transform:uppercase}
+h1{font-size:clamp(28px,5vw,46px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}h2{margin:30px 0 8px;font-size:23px}
+p{max-width:850px;margin:8px 0 14px}select{font:inherit;background:white;border:1px solid #9ba9ac;border-radius:5px;color:inherit;padding:8px;max-width:100%}
+label{display:inline-block;margin:6px 14px 10px 0}select{display:block;margin-top:4px}#summary{background:#123944;color:white;padding:20px;border-radius:7px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(110px,24%) 1fr 72px;gap:10px;align-items:center;margin:7px 0}
+.bar{background:#365864;height:14px}.bar i{display:block;height:100%;background:#86decb}.row:first-child i{background:#ffc470}
+b{font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;text-align:left}td,th{padding:10px 9px;vertical-align:top;border-bottom:1px solid #c2cfcc}
+th{background:#e3ebe7}td{font-size:14px;min-width:108px;max-width:240px}td:first-child{color:#536c78;font-size:12px;min-width:75px}
+.diff{color:#03634e;font-weight:600;background:#e0f3e7}.scroll{overflow:auto;max-height:500px}thead{position:sticky;top:0}
+aside{border-left:4px solid #b66c2e;padding:5px 15px;margin:18px 0;background:#fff6e7}a{color:#00655f}footer{border-top:1px solid #849a9c;margin-top:24px;padding:16px 0;font-size:14px}
+</style>
+<header><small>PadChat &nbsp; / &nbsp; Offline benchmark &nbsp; / &nbsp; 0.2.3 beta 1</small>
+<h1>What did the speech worker hear?</h1>
+<p>Compare the original transcript with two experimental spelling filters. Both use the same audio and the same model output. Neither filter is installed in PadChat.</p></header>
+<label>Test group<select id="split"><option value="holdout">Held-out phrases · Zira</option><option value="dev">Development phrases · David</option><option value="commands">Human commands · 48 speakers</option><option value="australia">Australian audiobook excerpts</option></select></label>
+<label>Audio<select id="cond"><option value="">Clean and noisy</option><option value="clean">Clean only</option><option value="noise">Added noise · 12 dB</option></select></label>
+<label>Category<select id="category"></select></label>
+<section id="summary"></section><p id="note"></p>
+<aside>The first filter changed four of 12 deliberately ambiguous ordinary sentences. The narrower filter was tuned after seeing the results. It needs a fresh test set before release.</aside>
+<h2>Compare individual phrases</h2>
+<label>Show<select id="filter"><option value="changed">Corrections</option><option value="errors">Original errors</option><option value="all">All examples</option></select></label>
+<div class="scroll"><table><thead><tr><th>Audio</th><th>Reference</th><th>Original</th><th>First filter</th><th>Narrower filter</th></tr></thead><tbody id="detail"></tbody></table></div>
+<h2>Why keep the narrower rules experimental?</h2>
+<p>The first filter changed “When do peas bloom?” to “When do peacebloom?” in Trade. Requiring another game cue avoided all four known false corrections. The quieter failure mode is missing real names. Even after filtering, the worker still heard “Molten Core” as “Moulton Corps.”</p>
+<h2>Separate recognition experiments</h2>
+<p>The initial PR #4 revision only changed the default Trade prompt in these profiles. Re-running 24 Trade clips changed <b>__DELTA__ of 24</b> transcripts. The noisy “buying coarse stone” clip became “buying core stone” after the built-in word “raid” was added. The revised PR restored every tested default prompt. Custom lists may differ.</p>
+<p id="short"></p><p id="neg"></p>
+<footer>Each chart scales to its group. Lower word error rates are better. Scores ignore case and punctuation and normalise selected numerals and DPS. A single substitution, insertion or deletion counts as one edit. Data from <a href="https://github.com/JEMPAS-FORGE/PadChat/tree/a7629fdff688871eaa23756f2535390b202f47b6">PadChat</a>, Windows speech synthesis, <a href="https://www.tensorflow.org/tutorials/audio/simple_audio">Google Speech Commands</a> and <a href="https://huggingface.co/datasets/ablmontazer/australian-english-speech">Australian English Speech</a>. No microphone or game was used.</footer>
+<script>
+const data=__ROWS__,shorts=__SHORT__,el=id=>document.getElementById(id),sum=(a,k)=>a.reduce((s,r)=>s+Number(r[k]),0)
+function draw(reset){
+ const split=el('split').value,synthetic=['holdout','dev'].includes(split)
+ el('cond').disabled=!synthetic
+ let rows=data.filter(r=>r.split===split&&+r.n&&(!synthetic||!el('cond').value||el('cond').value===r.condition))
+ if(reset){el('category').replaceChildren(new Option('All categories',''),...Array.from(new Set(rows.map(r=>r.category)),x=>new Option(x,x)));el('filter').value=synthetic?'changed':'errors'}
+ el('category').disabled=!synthetic
+ rows=rows.filter(r=>!el('category').value||el('category').value===r.category)
+ const n=sum(rows,'n'),rates=['err','newerr','nerr'].map(k=>100*sum(rows,k)/n)
+ const labels=['Original','First filter','Narrower filter']
+ el('summary').innerHTML='<small>Word error rate · '+rows.length+' clips · '+n+' reference words</small>'+rates.map((v,i)=>'<div class="row"><span>'+labels[i]+'</span><div class="bar"><i style="width:'+100*v/Math.max(10,...rates)+'%"></i></div><b>'+v.toFixed(2)+'%</b></div>').join('')+'Exact matches in the same order &nbsp; '+['err','newerr','nerr'].map(k=>rows.filter(r=>+r[k]===0).length).join(' / ')+' out of '+rows.length
+ el('note').textContent=synthetic?'The same phrases appear clean and with seeded noise. These are synthetic US English voices. Only the first filter was fixed before scoring the held-out set.':split==='commands'?'One clip per speaker. Exact matches are easier to interpret than word error rate on one-word clips.':'Three readers and machine-generated reference text. These scores measure disagreement with labels, not verified accuracy.'
+ const body=el('detail');body.replaceChildren()
+ for(const r of rows){
+ if(el('filter').value==='changed'&&r.hyp===r.after&&r.hyp===r.narrow||el('filter').value==='errors'&&!+r.err)continue
+ const tr=body.insertRow()
+ for(const k of ['condition','ref','hyp','after','narrow']){const cell=tr.insertCell();cell.textContent=r[k]||'—';if(['after','narrow'].includes(k)&&r[k]!==r.hyp)cell.className='diff'}
+ }
+ if(!body.rows.length){const c=body.insertRow().insertCell();c.colSpan=5;c.textContent='No matching rows. Select All examples to see the full group.'}
+}
+for(const id of ['split','cond','category','filter'])el(id).onchange=()=>draw(id==='split')
+draw(true)
+const stats=(cat)=>{const a=shorts.filter(r=>r.category===cat);return a.filter(r=>+r.baseline_errors===0).length+' to '+a.filter(r=>+r.alternative_errors===0).length+' of '+a.length}
+el('short').textContent='A fixed short-call vocabulary changed exact matches from '+stats('commands')+' human commands and from '+stats('call')+' synthetic calls. The vocabulary was selected with knowledge of the command list.'
+el('neg').textContent='Silence and noise-only controls with empty output, original to short prompt — '+stats('silence')+'.'
+</script></html>

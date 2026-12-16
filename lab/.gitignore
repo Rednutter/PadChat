@@ -1,0 +1,11 @@
+/audio/
+/private/
+/*.wav
+/*.flac
+/*.mp3
+/*.ogg
+/*.csv
+!summary.csv
+/__pycache__/
+/PadChat-results.html
+/.env

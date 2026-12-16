@@ -1,0 +1,9 @@
+{"trial": 0, "variant": "original", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom.", "hyp": "buying coarse stone."}
+{"trial": 0, "variant": "pr4", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom, raid.", "hyp": "buying core stone."}
+{"trial": 0, "variant": "scoped", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom.", "hyp": "buying coarse stone."}
+{"trial": 1, "variant": "pr4", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom, raid.", "hyp": "buying core stone."}
+{"trial": 1, "variant": "scoped", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom.", "hyp": "buying coarse stone."}
+{"trial": 1, "variant": "original", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom.", "hyp": "buying coarse stone."}
+{"trial": 2, "variant": "scoped", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom.", "hyp": "buying coarse stone."}
+{"trial": 2, "variant": "original", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom.", "hyp": "buying coarse stone."}
+{"trial": 2, "variant": "pr4", "prompt": "World of Warcraft. copper ore, coarse stone, linen cloth, lesser healing potion, light leather, silverleaf, peacebloom, raid.", "hyp": "buying core stone."}

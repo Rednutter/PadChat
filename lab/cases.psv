@@ -1,0 +1,47 @@
+profile|category|dev|holdout
+General|chat|Can you invite me to the party|Could you save a spot for my friend
+General|chat|I will be back in a minute|I have to go after this run
+General|chat|Thanks for the help everyone|Thanks for waiting for me
+General|chat|Meet me by the bank|We can meet outside the gate
+General|chat|Where are you going next|Which way did they go
+General|chat|Sorry I was on the phone|Is anybody still online
+General|chat|Can we try that again|Let me know when you are ready
+General|chat|Do you need some food|Does anyone have extra water
+Dungeon|dungeon|I need more mana|Wait for the healer to get mana
+Dungeon|dungeon|Do not pull the adds|Kill the adds before the boss
+Dungeon|dungeon|Our tank lost aggro|Give the tank time to get aggro
+Dungeon|dungeon|We need two DPS for Deadmines|Looking for DPS for Shadowfang Keep
+Dungeon|dungeon|Can someone dispel me|Dispel the tank first
+Dungeon|dungeon|Save your cooldowns for the boss|My shield is on cooldown
+Dungeon|dungeon|Can I get a rez|Please rez the healer
+Dungeon|dungeon|Sheep the caster on the left|Interrupt the next spell
+General|call|Stop|Wait
+General|call|Go|Run
+Dungeon|call|Kick|Pull
+Dungeon|call|Heal|Dispel
+Dungeon|call|Adds|Rez
+General|call|Incoming|Defend
+General|pvp|Three incoming at the farm|Two coming to the blacksmith
+General|pvp|Our flag carrier needs help|They dropped the flag in the tunnel
+General|pvp|Defend the lumber mill|We lost the stables
+General|pvp|Push the bridge together|Fall back to the graveyard
+Quest|places|Meet me in Thunder Bluff|Take the flight to Ironforge
+Quest|places|I am heading to Orgrimmar|My hearthstone is set to Orgrimmar
+Quest|places|Where is Wailing Caverns|Meet outside the Deadmines
+Quest|places|I need a portal to Stormwind|Can you take me to Darnassus
+Quest|places|Is this the quest for the Barrens|Are you going to Stranglethorn Vale
+Quest|places|We should run Scarlet Monastery|I need a summon to Molten Core
+Trade|trade|Selling copper ore|Buying coarse stone
+Trade|trade|How much for linen cloth|I need some light leather
+Trade|trade|Do you have a lesser healing potion|Can you craft a healing potion
+Trade|trade|Can anyone enchant my boots|Looking for a blacksmith
+Trade|trade|I need silverleaf and peacebloom|How much for a stack of silverleaf
+Trade|trade|Check the auction house|Send the items by mail
+Number|numbers|Fifteen gold|Fifty silver
+Number|numbers|Twenty three|Thirty two
+Number|numbers|One hundred and five|Two hundred and ten
+Number|numbers|Sixteen|Sixty
+General|negation|Do not invite him yet|Do not trade that item
+Dungeon|negation|Do not start the fight|Do not pull until I get back
+General|negation|I cannot come tonight|I cannot join the group
+Dungeon|negation|Do not attack the sheep|Do not break the trap
